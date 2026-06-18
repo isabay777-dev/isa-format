@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use the ISA specification or reference implementation, cite this software."
+title: "Integrated Scientific Artifact Reference Implementation"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Yesmagambetov
+    given-names: Isa
+license: Apache-2.0
