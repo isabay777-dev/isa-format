@@ -1,0 +1,5 @@
+{
+  "id": "https://isa-format.org/profile/theoretical/0.1",
+  "name": "ISA Theoretical Profile",
+  "recommendedRoles": ["manuscript", "bibliography", "supplement"]
+}

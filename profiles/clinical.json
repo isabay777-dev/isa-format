@@ -1,0 +1,5 @@
+{
+  "id": "https://isa-format.org/profile/clinical/0.1",
+  "name": "ISA Clinical Profile",
+  "requires": ["governance.personalData", "governance.ethicsReview", "access.classification"]
+}

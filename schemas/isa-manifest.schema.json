@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://isa-format.org/schema/manifest/0.1",
+  "title": "Integrated Scientific Artifact Manifest 0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "isaVersion",
+    "identifier",
+    "version",
+    "title",
+    "abstract",
+    "authors",
+    "license",
+    "access",
+    "profiles",
+    "resources",
+    "provenance"
+  ],
+  "properties": {
+    "isaVersion": { "const": "0.1" },
+    "identifier": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$" },
+    "title": { "type": "string", "minLength": 1 },
+    "abstract": { "type": "string", "minLength": 1 },
+    "keywords": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+    "authors": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "orcid": { "type": "string", "pattern": "^https://orcid\\.org/[0-9X-]{19}$" },
+          "affiliation": { "type": "string", "minLength": 1 },
+          "ror": { "type": "string", "format": "uri" },
+          "roles": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+        }
+      }
+    },
+    "license": { "type": "string", "format": "uri" },
+    "access": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification"],
+      "properties": {
+        "classification": { "enum": ["open", "restricted", "confidential", "embargoed"] },
+        "policy": { "type": "string", "minLength": 1 },
+        "embargoUntil": { "type": "string", "format": "date" },
+        "contact": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["computational", "experimental", "observational", "clinical", "theoretical", "qualitative"] }
+    },
+    "funding": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["funder"],
+        "properties": {
+          "funder": { "type": "string", "minLength": 1 },
+          "funderId": { "type": "string", "format": "uri" },
+          "grantId": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "governance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "personalData": { "enum": ["none", "pseudonymised", "anonymised", "identifiable", "unknown"] },
+        "ethicsReview": { "enum": ["approved", "not-required", "pending", "not-declared"] },
+        "ethicsReference": { "type": "string" },
+        "consentBasis": { "type": "string" },
+        "retentionPolicy": { "type": "string" },
+        "dataManagementContact": { "type": "string" }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/resource" }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["subject", "predicate", "object"],
+        "properties": {
+          "subject": { "type": "string" },
+          "predicate": { "enum": ["supports", "derivedFrom", "generatedBy", "uses", "cites", "documents", "requires"] },
+          "object": { "type": "string" }
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entrypoint", "environment", "inputs", "expectedOutputs"],
+      "properties": {
+        "entrypoint": { "type": "string" },
+        "environment": { "type": "string" },
+        "inputs": { "type": "array", "items": { "type": "string" } },
+        "expectedOutputs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["createdAt", "createdBy"],
+      "properties": {
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "minLength": 1 },
+        "sourceRepository": { "type": "string", "format": "uri" },
+        "commit": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "location", "mediaType", "role", "embedded"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 1 },
+        "mediaType": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["manuscript", "bibliography", "data", "code", "figure", "model", "environment", "supplement", "protocol", "output", "other"] },
+        "embedded": { "type": "boolean" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "description": { "type": "string" },
+        "provenance": { "type": "string" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "embedded": { "const": true } }, "required": ["embedded"] },
+          "then": { "required": ["sha256"] }
+        }
+      ]
+    }
+  }
+}

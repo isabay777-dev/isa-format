@@ -1,0 +1,5 @@
+{
+  "id": "https://isa-format.org/profile/computational/0.1",
+  "name": "ISA Computational Profile",
+  "requires": ["execution.entrypoint", "execution.environment", "execution.inputs", "execution.expectedOutputs"]
+}

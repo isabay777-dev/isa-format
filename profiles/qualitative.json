@@ -1,0 +1,5 @@
+{
+  "id": "https://isa-format.org/profile/qualitative/0.1",
+  "name": "ISA Qualitative Profile",
+  "recommendedGovernance": ["personalData", "ethicsReview", "consentBasis", "retentionPolicy"]
+}
