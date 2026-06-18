@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 - Unreleased
+## 0.1.0 - 2026-06-18
 
 - Define the experimental ISA container, manifest schema, and discipline profiles.
 - Add deterministic packaging, safe extraction, integrity validation, and conformance reporting.
