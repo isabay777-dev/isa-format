@@ -8,12 +8,16 @@
   },
   "scripts": {
     "test": "node --test",
+    "build:viewer": "node scripts/build-viewer.js",
     "example": "node scripts/build-example.js",
-    "check": "npm test && npm run example && node src/cli.js validate dist/economics-example.isa"
+    "check": "npm test && npm run build:viewer && npm run example && node src/cli.js validate dist/economics-example.isa"
   },
   "dependencies": {
     "ajv": "^8.17.1",
     "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
   },
   "engines": {
     "node": ">=20"

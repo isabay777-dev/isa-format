@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ISA Reader</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="ISA Reader home"><span class="mark">ISA</span><span>Reader</span></a>
+    <label class="open-button" for="artifact-file">Open .isa</label>
+    <input id="artifact-file" type="file" accept=".isa,application/vnd.isa+zip" hidden>
+  </header>
+
+  <main>
+    <section id="empty-state" class="empty-state">
+      <p class="eyebrow">Integrated Scientific Artifact</p>
+      <h1>Open a research object</h1>
+      <label class="dropzone" id="dropzone" for="artifact-file">
+        <strong>Select .isa file</strong>
+        <span>or drop it here</span>
+      </label>
+      <p class="privacy-note">Processed locally. Nothing is uploaded.</p>
+    </section>
+
+    <section id="artifact" hidden>
+      <div class="statusbar" id="statusbar" role="status"></div>
+      <header class="artifact-header">
+        <p class="eyebrow" id="identifier"></p>
+        <h1 id="title"></h1>
+        <p class="abstract" id="abstract"></p>
+        <dl class="metadata-grid" id="metadata"></dl>
+      </header>
+
+      <nav class="tabs" aria-label="Artifact views">
+        <button class="tab active" data-panel="resources" aria-selected="true">Resources</button>
+        <button class="tab" data-panel="validation" aria-selected="false">Validation</button>
+        <button class="tab" data-panel="manifest" aria-selected="false">Manifest</button>
+      </nav>
+
+      <section id="panel-resources" class="panel">
+        <div class="section-heading"><h2>Resources</h2><span id="resource-count"></span></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>Role</th><th>Location</th><th>Type</th><th>Integrity</th></tr></thead><tbody id="resource-list"></tbody></table>
+        </div>
+      </section>
+
+      <section id="panel-validation" class="panel" hidden>
+        <div class="section-heading"><h2>Validation</h2><span id="level"></span></div>
+        <div class="metrics" id="metrics"></div>
+        <ol class="diagnostics" id="diagnostics"></ol>
+      </section>
+
+      <section id="panel-manifest" class="panel" hidden>
+        <div class="section-heading"><h2>Manifest</h2><button id="copy-manifest" class="text-button">Copy JSON</button></div>
+        <pre id="manifest"></pre>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.bundle.js"></script>
+</body>
+</html>
