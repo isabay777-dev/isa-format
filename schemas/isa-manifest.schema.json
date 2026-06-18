@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://isa-format.org/schema/manifest/0.1",
+  "$id": "urn:isa:schema:manifest:0.1",
   "title": "Integrated Scientific Artifact Manifest 0.1",
   "type": "object",
   "additionalProperties": false,

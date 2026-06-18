@@ -1,0 +1,28 @@
+name: Discipline profile proposal
+description: Propose an ISA profile maintained with a scientific community.
+title: "Profile: "
+body:
+  - type: input
+    id: community
+    attributes:
+      label: Scientific community
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: Research use case
+    validations:
+      required: true
+  - type: textarea
+    id: standards
+    attributes:
+      label: Existing standards to reuse
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Proposed additional requirements
+    validations:
+      required: true

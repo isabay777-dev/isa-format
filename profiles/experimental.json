@@ -1,5 +1,5 @@
 {
-  "id": "https://isa-format.org/profile/experimental/0.1",
+  "id": "urn:isa:profile:experimental:0.1",
   "name": "ISA Experimental Profile",
   "recommendedRoles": ["protocol", "data", "output"]
 }

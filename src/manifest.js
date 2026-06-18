@@ -1,4 +1,4 @@
-const PROFILE_BASE = "https://isa-format.org/profile";
+const PROFILE_BASE = "urn:isa:profile";
 
 export function createManifest(metadata, resources, options = {}) {
   return {
@@ -35,7 +35,7 @@ export function createRoCrate(manifest) {
     version: manifest.version,
     license: { "@id": manifest.license },
     author: manifest.authors.map((author, index) => ({ "@id": author.orcid ?? `#author-${index + 1}` })),
-    conformsTo: manifest.profiles.map((profile) => ({ "@id": `${PROFILE_BASE}/${profile}/0.1` })),
+    conformsTo: manifest.profiles.map((profile) => ({ "@id": `${PROFILE_BASE}:${profile}:0.1` })),
     hasPart: manifest.resources.map((resource) => ({ "@id": resource.location }))
   };
 

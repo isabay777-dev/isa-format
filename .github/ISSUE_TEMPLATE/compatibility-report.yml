@@ -1,0 +1,23 @@
+name: Compatibility report
+description: Report how an application creates, reads, or validates ISA artifacts.
+title: "Compatibility: "
+body:
+  - type: input
+    id: implementation
+    attributes:
+      label: Implementation and version
+    validations:
+      required: true
+  - type: dropdown
+    id: operation
+    attributes:
+      label: Operation
+      options: [Create, Read, Validate, Extract, Convert]
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result and sample artifact
+    validations:
+      required: true

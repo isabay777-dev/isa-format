@@ -1,5 +1,5 @@
 {
-  "id": "https://isa-format.org/profile/observational/0.1",
+  "id": "urn:isa:profile:observational:0.1",
   "name": "ISA Observational Profile",
   "recommendedRoles": ["manuscript", "data", "code", "output"]
 }
