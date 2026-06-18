@@ -1,0 +1,38 @@
+{
+  "identifier": "urn:isa:example:economics-001",
+  "version": "1.0.0",
+  "title": "Productivity and Research Investment: ISA Demonstration",
+  "abstract": "A compact synthetic economics example demonstrating a traceable and reproducible Integrated Scientific Artifact.",
+  "keywords": ["economics", "open science", "reproducibility", "ISA"],
+  "authors": [
+    {
+      "name": "Isa Yesmagambetov",
+      "roles": ["Conceptualization", "Methodology", "Software"]
+    }
+  ],
+  "license": "https://spdx.org/licenses/CC-BY-4.0.html",
+  "access": {
+    "classification": "open",
+    "policy": "All example content is synthetic and openly reusable under the declared license."
+  },
+  "profiles": ["observational", "computational"],
+  "funding": [],
+  "governance": {
+    "personalData": "none",
+    "ethicsReview": "not-required",
+    "consentBasis": "No human participants or personal data are used.",
+    "retentionPolicy": "The example is retained with each ISA reference release.",
+    "dataManagementContact": "Project maintainers through the public repository issue tracker."
+  },
+  "relationships": [
+    { "subject": "outputs/summary.json", "predicate": "generatedBy", "object": "code/analyse.js" },
+    { "subject": "code/analyse.js", "predicate": "uses", "object": "data/productivity.csv" },
+    { "subject": "article/manuscript.md", "predicate": "supports", "object": "outputs/summary.json" }
+  ],
+  "execution": {
+    "entrypoint": "node code/analyse.js",
+    "environment": "environment/runtime.txt",
+    "inputs": ["data/productivity.csv"],
+    "expectedOutputs": ["outputs/summary.json"]
+  }
+}
