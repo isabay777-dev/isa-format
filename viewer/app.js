@@ -1,4 +1,5 @@
 import { unzipSync } from "fflate";
+import { inspectArchive } from "../src/zip-inspection.js";
 
 const decoder = new TextDecoder();
 const required = ["manifest.json", "ro-crate-metadata.json", "preview.html"];
@@ -23,7 +24,9 @@ function metadataItem(term, value) {
 }
 
 async function inspect(file) {
-  const files = unzipSync(new Uint8Array(await file.arrayBuffer()));
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  inspectArchive(bytes);
+  const files = unzipSync(bytes);
   const diagnostics = [];
   for (const name of required) if (!files[name]) diagnostics.push({ code: "ISA001_MISSING_REQUIRED_FILE", message: `${name} is missing` });
   if (!files["manifest.json"]) throw new Error("This artifact has no manifest.json");

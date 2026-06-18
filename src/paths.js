@@ -1,14 +1,8 @@
 import path from "node:path";
+import { assertArchivePath } from "./zip-inspection.js";
 
 export function assertSafeRelativePath(value) {
-  if (typeof value !== "string" || value.length === 0 || value.includes("\0") || value.includes("\\") || path.posix.isAbsolute(value)) {
-    throw new Error(`Unsafe ISA path: ${String(value)}`);
-  }
-  const segments = value.split("/");
-  if (segments.some((segment) => segment === "" || segment === "." || segment === "..")) {
-    throw new Error(`Unsafe ISA path: ${value}`);
-  }
-  return value;
+  return assertArchivePath(value);
 }
 
 export function resolveExtractionPath(root, relative) {

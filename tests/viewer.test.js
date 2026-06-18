@@ -16,3 +16,8 @@ test("viewer CSS includes responsive layout constraints", () => {
   assert.match(css, /overflow-wrap: anywhere/);
   assert.match(css, /table-layout: fixed/);
 });
+
+test("viewer checks archive expansion before unzipping", () => {
+  const app = fs.readFileSync("viewer/app.js", "utf8");
+  assert.match(app, /inspectArchive\(bytes\);\s*const files = unzipSync\(bytes\);/);
+});
