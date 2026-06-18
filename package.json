@@ -1,0 +1,22 @@
+{
+  "name": "@isa-format/reference",
+  "version": "0.1.0",
+  "description": "Open reference implementation of Integrated Scientific Artifact",
+  "type": "module",
+  "bin": {
+    "isa": "./src/cli.js"
+  },
+  "scripts": {
+    "test": "node --test",
+    "example": "node scripts/build-example.js",
+    "check": "npm test && npm run example && node src/cli.js validate dist/economics-example.isa"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "fflate": "^0.8.2"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}
