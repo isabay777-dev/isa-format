@@ -14,6 +14,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
 button, label { letter-spacing: 0; }
@@ -66,6 +67,7 @@ pre { margin: 0; padding: 18px; background: #f1f4f5; overflow: auto; line-height
   main { width: min(100% - 28px, 1120px); }
   .metadata-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics { grid-template-columns: 1fr 1fr; }
-  th:nth-child(1) { width: 22%; } th:nth-child(2) { width: 48%; } th:nth-child(3) { width: 30%; }
-  th:nth-child(4), td:nth-child(4) { display: none; }
+  th, td { font-size: 13px; overflow-wrap: normal; word-break: break-word; }
+  th:nth-child(1) { width: 30%; } th:nth-child(2) { width: 70%; }
+  th:nth-child(3), td:nth-child(3), th:nth-child(4), td:nth-child(4) { display: none; }
 }

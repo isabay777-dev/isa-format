@@ -12,6 +12,7 @@ test("viewer exposes local artifact controls and validation surfaces", () => {
 test("viewer CSS includes responsive layout constraints", () => {
   const css = fs.readFileSync("viewer/styles.css", "utf8");
   assert.match(css, /@media \(max-width: 720px\)/);
+  assert.match(css, /\[hidden\] \{ display: none !important; \}/);
   assert.match(css, /overflow-wrap: anywhere/);
   assert.match(css, /table-layout: fixed/);
 });
