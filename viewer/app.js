@@ -23,8 +23,7 @@ function metadataItem(term, value) {
   return wrapper;
 }
 
-async function inspect(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
+async function inspect(bytes) {
   inspectArchive(bytes);
   const files = unzipSync(bytes);
   const diagnostics = [];
@@ -113,9 +112,22 @@ function render(report) {
   document.querySelector("#manifest").textContent = JSON.stringify(manifest, null, 2);
 }
 
-async function openFile(file) {
-  try { render(await inspect(file)); }
+async function openBytes(bytes) {
+  try { render(await inspect(bytes)); }
   catch (error) { alert(`Unable to open ISA artifact: ${error.message}`); }
+}
+
+async function openFile(file) {
+  openBytes(new Uint8Array(await file.arrayBuffer()));
+}
+
+// Electron desktop bridge: receive artifacts opened via native menu / file association.
+if (window.isaBridge) {
+  window.isaBridge.onOpen(({ data }) => openBytes(new Uint8Array(data)));
+  window.isaBridge.onFocusValidation(() => {
+    const tab = document.querySelector('.tab[data-panel="validation"]');
+    if (tab) tab.click();
+  });
 }
 
 fileInput.addEventListener("change", () => fileInput.files[0] && openFile(fileInput.files[0]));

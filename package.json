@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Open reference implementation of Integrated Scientific Artifact",
   "type": "module",
+  "main": "electron/main.js",
   "bin": {
     "isa": "./src/cli.js"
   },
@@ -10,14 +11,47 @@
     "test": "node --test",
     "build:viewer": "node scripts/build-viewer.js",
     "example": "node scripts/build-example.js",
-    "check": "npm test && npm run build:viewer && npm run example && node src/cli.js validate dist/economics-example.isa"
+    "check": "npm test && npm run build:viewer && npm run example && node src/cli.js validate dist/economics-example.isa",
+    "app": "electron .",
+    "dist:mac": "npm run build:viewer && electron-builder --mac --arm64"
   },
   "dependencies": {
     "ajv": "^8.17.1",
     "fflate": "^0.8.2"
   },
   "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
     "esbuild": "^0.28.1"
+  },
+  "build": {
+    "appId": "org.isa-format.weaver",
+    "productName": "ISA Weaver",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "viewer/**/*",
+      "schemas/**/*",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "isa",
+        "name": "ISA Artifact",
+        "role": "Viewer"
+      }
+    ],
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["arm64"] },
+        { "target": "zip", "arch": ["arm64"] }
+      ],
+      "category": "public.app-category.productivity",
+      "identity": null
+    }
   },
   "engines": {
     "node": ">=20"
